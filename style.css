@@ -1,0 +1,40 @@
+:root {
+  --bg: #17121c; --panel: #221a2a; --ink: #f3e9dc; --quiet: #a99bb3; --line: #3a2f45;
+  --laser: #ff2d55; --you: #ffffff; --riv: #ff9f43; --dog: #8e8a99; --nip: #4cd17a; --wood: #6b4a3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #2a1f33, var(--bg)); color: var(--ink);
+  font: 15px/1.5 ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace; min-height: 100vh; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 20px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--laser); box-shadow: 0 0 12px 4px rgba(255,45,85,.6); }
+.round { display: flex; gap: 16px; font-weight: 700; letter-spacing: .1em; }
+#clock { color: var(--laser); min-width: 5ch; text-align: right; }
+main { max-width: 1040px; margin: 0 auto; padding: 20px; }
+.brief { color: var(--quiet); margin: 0 0 14px; }
+.status { display: flex; flex-wrap: wrap; gap: 22px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px 8px 0 0; font-size: 13px; color: var(--quiet); }
+.status b { color: var(--ink); }
+.stage { position: relative; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; }
+canvas { display: block; width: 100%; height: auto; background: #2b2230; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(23,18,28,.72); font-size: 22px; letter-spacing: .1em; text-align: center; }
+.controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 26px; color: var(--quiet); font-size: 13px; align-items: center; }
+kbd { display: inline-block; min-width: 22px; padding: 1px 6px; margin-right: 3px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel); color: var(--ink); text-align: center; }
+.legend { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
+.c-you { background: var(--you); } .c-riv { background: var(--riv); } .c-dog { background: var(--dog); } .c-nip { background: var(--nip); }
+.upload { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; max-width: 560px; }
+.upload h2 { margin: 0; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.upload label { display: grid; gap: 4px; color: var(--quiet); font-size: 13px; }
+.upload input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.upload button { font: inherit; font-weight: 700; letter-spacing: .06em; padding: 10px; border: 0; border-radius: 6px; background: var(--laser); color: #fff; cursor: pointer; }
+.upload button:disabled { opacity: .5; cursor: wait; }
+#result { margin: 0; min-height: 1.5em; white-space: pre-wrap; }
+#result.ok { color: var(--nip); } #result.bad { color: var(--riv); }
+footer { text-align: center; color: var(--quiet); font-size: 12px; padding: 24px; }
+.hints { margin-top: 26px; max-width: 760px; }
+.hints h2 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.hints details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.hints summary { cursor: pointer; color: var(--ink); }
+.hints p { color: var(--quiet); margin: 8px 0 0; }
+code { color: var(--laser); }

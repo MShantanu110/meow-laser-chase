@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meow Laser Chase</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='4' fill='%23ff2d55'/></svg>">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Meow Laser Chase</h1>
+  </div>
+  <div class="round"><span id="round">ROUND --</span><span id="clock">--:--</span></div>
+</header>
+
+<main>
+  <p class="brief">Catch the red dot more times than the other cats. Upload your policy; the judge plays 24 hidden games and needs 18 wins.</p>
+
+  <div class="status" id="status">
+    <span>CATCHES <b id="s-me">00</b></span>
+    <span>RIVALS <b id="s-riv">05 05 05</b></span>
+    <span>STAMINA <b id="s-stam">100%</b></span>
+    <span>CATNIP <b id="s-nip">LOW</b></span>
+    <span>TIME <b id="s-time">2:00</b></span>
+  </div>
+
+  <div class="stage">
+    <canvas id="room" width="1000" height="600" aria-label="Living room preview"></canvas>
+    <div class="overlay" id="overlay" hidden></div>
+  </div>
+
+  <div class="controls">
+    <span><kbd>W</kbd><kbd>S</kbd> run</span>
+    <span><kbd>A</kbd><kbd>D</kbd> sidestep</span>
+    <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> turn</span>
+    <span><kbd>Space</kbd> pounce</span>
+    <span><kbd>R</kbd> reset</span>
+    <span class="legend"><i class="c-you"></i>you <i class="c-riv"></i>rivals <i class="c-dog"></i>dog <i class="c-nip"></i>catnip</span>
+  </div>
+
+  <form class="upload" id="upload">
+    <h2>Judge my cat</h2>
+    <label>CTFd token <input id="token" type="password" autocomplete="off" placeholder="your CTFd access token"></label>
+    <label>Policy <input id="file" type="file" accept=".bin"></label>
+    <button type="submit">Judge my cat</button>
+    <p id="result" role="status"></p>
+  </form>
+
+  <section class="hints">
+    <h2>Hints</h2>
+    <details><summary>Hint 1: the game</summary>
+      <p>This page loads the round from <code>api/round</code> and plays the <code>.wasm</code> file it names. The same file runs in Node with no browser: give it five empty functions in a module called <code>c</code>.</p></details>
+    <details><summary>Hint 2: the model format</summary>
+      <p>The game knows what it wants to be fed. Look at the exports that take no arguments: one returns a pointer, its neighbour a length. The bytes look random, but every cat knows the key.</p></details>
+    <details><summary>Hint 3: the rules</summary>
+      <p>Walking onto the dot never counts, and walking too close scares it away. Watch what the rival cats do just before they score.</p></details>
+    <details><summary>Hint 4: the details</summary>
+      <p>Read the spec slowly: not every output is squashed the same way, and the checksum covers more than the weights. Reinforcement learning against the game itself is the intended route.</p></details>
+  </section>
+</main>
+
+<footer id="mode"></footer>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
