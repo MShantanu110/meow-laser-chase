@@ -17,7 +17,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px; }
 .status b { color: var(--ink); }
 .stage { position: relative; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; }
 canvas { display: block; width: 100%; height: auto; background: #2b2230; }
-.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(23,18,28,.72); font-size: 22px; letter-spacing: .1em; text-align: center; }
+.overlay { cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(23,18,28,.72); font-size: 22px; letter-spacing: .1em; text-align: center; }
 .controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 26px; color: var(--quiet); font-size: 13px; align-items: center; }
 kbd { display: inline-block; min-width: 22px; padding: 1px 6px; margin-right: 3px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel); color: var(--ink); text-align: center; }
 .legend { margin-left: auto; display: flex; gap: 10px; align-items: center; }

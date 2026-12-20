@@ -88,7 +88,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => { keys.clear(); paused = true; render(); });
-cv.addEventListener('click', () => { paused = false; render(); });
+document.querySelector('.stage').addEventListener('click', () => { paused = false; render(); });   // the overlay sits on top of the canvas
 
 async function loadRound() {
   info = await (await fetch('api/round', { cache: 'no-store' })).json();
