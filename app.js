@@ -140,5 +140,6 @@ function judgeInBrowser(model) {
 $('mode').textContent = MODE === 'static'
   ? 'TEST BUILD - the judge runs in your browser on 24 fixed test games.'
   : 'Rounds rotate; a model must carry the live round id.';
+if (MODE === 'static') $('token').closest('label').hidden = true;   // no CTFd in the test build
 paused = true;
 loadRound().then(() => { setInterval(step, 50); setInterval(tickClock, 250); });
