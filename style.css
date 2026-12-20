@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }   /* .overlay and labels set display, which would otherwise beat the hidden attribute */
 :root {
   --bg: #17121c; --panel: #221a2a; --ink: #f3e9dc; --quiet: #a99bb3; --line: #3a2f45;
   --laser: #ff2d55; --you: #ffffff; --riv: #ff9f43; --dog: #8e8a99; --nip: #4cd17a; --wood: #6b4a3a;
